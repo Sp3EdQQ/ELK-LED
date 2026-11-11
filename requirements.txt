@@ -1,0 +1,8 @@
+bleak>=1.0
+customtkinter>=5.2
+numpy>=1.26
+pillow>=10.0
+tinytuya>=1.17
+tuya-device-sharing-sdk>=0.2
+qrcode>=7.4
+pystray>=0.19

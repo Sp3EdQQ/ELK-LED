@@ -1,0 +1,10 @@
+# środowisko i artefakty budowania
+.venv/
+build/
+dist/
+*.spec
+elkled.ico
+
+# Python
+__pycache__/
+*.py[cod]
