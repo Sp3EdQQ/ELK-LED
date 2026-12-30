@@ -4,16 +4,22 @@ from __future__ import annotations
 import customtkinter as ctk
 
 # (jasny motyw, ciemny motyw)
-BG = ("#eef0f5", "#0f0f15")
-SIDEBAR = ("#e3e6ee", "#16161e")
-CARD = ("#ffffff", "#1c1c26")
-CARD2 = ("#eef0f5", "#262633")
-CARD2_HOVER = ("#e0e3eb", "#30303f")
-TEXT = ("#16161d", "#f0f0f5")
-DIM = ("#6b6e7d", "#9a9cad")
-ACCENT = ("#6d4aff", "#7c5cff")
-ACCENT_HOVER = ("#5a37f0", "#6a4af0")
-GREEN, AMBER, GREY, RED = "#2fbf71", "#f0a43a", "#7a7d8a", "#e5484d"
+BG = ("#f2f2f2", "#121212")
+SIDEBAR = ("#e8e8e8", "#181818")
+CARD = ("#ffffff", "#1e1e1e")
+CARD2 = ("#e9e9e9", "#2a2a2a")
+CARD2_HOVER = ("#dcdcdc", "#363636")
+SELECTED = ("#d0d0d0", "#404040")  # wybrana zakładka i opcja
+SELECTED_HOVER = ("#c4c4c4", "#4a4a4a")
+TEXT = ("#1a1a1a", "#f2f2f2")
+DIM = ("#6a6a6a", "#a0a0a0")
+# UI jest szare, żeby jedynym kolorem w oknie był kolor świateł
+ACCENT = ("#262626", "#ebebeb")
+ACCENT_HOVER = ("#404040", "#d2d2d2")
+ON_ACCENT = ("#ffffff", "#161616")  # tekst i ikony na ACCENT
+SWITCH_ON = ("#8c8c8c", "#8c8c8c")
+SWITCH_KNOB = ("#262626", "#ffffff")
+GREEN, AMBER, GREY, RED = "#2fbf71", "#f0a43a", "#7d7d7d", "#e5484d"
 RED_HOVER = "#c93a3f"
 WHITE = "#ffffff"
 
@@ -29,6 +35,15 @@ KELVIN_MIN, KELVIN_MAX = 2700, 6500
 # glify
 G_POWER, G_BULB, G_BT, G_STAR = "", "", "", ""
 G_CLOSE, G_OPEN, G_SUN, G_PIN = "", "", "", ""
+
+
+def apply_defaults() -> None:
+    """Domyślne kolory customtkinter są niebieskie i zakładają biały tekst na akcencie."""
+    theme = ctk.ThemeManager.theme
+    theme["CTkButton"].update(fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ON_ACCENT)
+    theme["CTkCheckBox"].update(checkmark_color=ON_ACCENT, border_color=("#8a8a8a", "#7a7a7a"))
+    theme["CTkSwitch"].update(fg_color=("#cfcfcf", "#454545"), progress_color=SWITCH_ON,
+                              button_color=SWITCH_KNOB, button_hover_color=SWITCH_KNOB)
 
 
 def resolve(color: tuple[str, str] | str) -> str:

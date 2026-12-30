@@ -18,13 +18,14 @@ from . import config
 from . import protocol as P
 from . import system
 from .ble import LedController
+from .phone import MAX_LENGTH, transfer_code
 from .graphics import dot_image, ensure_icon_file, icon_image, make_icon, make_wheel
 from .tuya import BulbHub, TuyaLogin
 from .widget import DesktopWidget
 
 from .theme import (ACCENT, ACCENT_HOVER, AMBER, BG, CARD, CARD2, CARD2_HOVER, DIM, G_BT, G_BULB, G_PIN,
-                    G_POWER, G_STAR, GREEN, GREY, KELVIN_MAX, KELVIN_MIN, PALETTE, RED, RED_HOVER, SIDEBAR, TEXT,
-                    WHITE, WHITES, resolve)
+                    G_POWER, G_STAR, GREEN, GREY, KELVIN_MAX, KELVIN_MIN, ON_ACCENT, PALETTE, RED, RED_HOVER,
+                    SELECTED, SELECTED_HOVER, SIDEBAR, SWITCH_ON, TEXT, WHITE, WHITES, apply_defaults, resolve)
 from .theme import mix as _mix
 from .theme import to_hex as _hex
 
@@ -38,10 +39,11 @@ PAGES = (
 SLEEP_CHOICES = ("15 min", "30 min", "60 min", "90 min", "120 min")
 
 
-def _qr_image(data: str):
+def _qr_image(data: str, border: int = 2):
     import qrcode
 
-    qr = qrcode.QRCode(border=2, box_size=10)
+    # najniższa korekcja błędów: rzadszy kod łatwiej odczytać z ekranu
+    qr = qrcode.QRCode(border=border, box_size=10, error_correction=qrcode.constants.ERROR_CORRECT_L)
     qr.add_data(data)
     qr.make(fit=True)
     img = qr.make_image(fill_color="black", back_color="white")
@@ -146,7 +148,7 @@ class GlowStrip(tk.Canvas):
             col = _hex(_mix(bg, rgb, a))
             for item in items:
                 self.itemconfigure(item, fill=col)
-        grey = (128, 128, 150)
+        grey = (128, 128, 128)
         bar = _mix(bg, rgb, 0.35 + 0.65 * intensity) if on else _mix(bg, grey, 0.35)
         dot = _mix(bar, (255, 255, 255), 0.55) if on else _mix(bg, grey, 0.55)
         for item in self._bar:
@@ -161,6 +163,7 @@ class App(ctk.CTk):
         self.cfg = config.load()
         ctk.set_appearance_mode(THEMES.get(self.cfg["theme"], "dark"))
         ctk.set_default_color_theme("blue")
+        apply_defaults()
         super().__init__(fg_color=BG)
         self.title("ELK LED")
         self.geometry("1100x820")
@@ -216,6 +219,7 @@ class App(ctk.CTk):
         self.sel_tile: str | None = None
         self.btn_connect: ctk.CTkButton | None = None
         self.login_win: ctk.CTkToplevel | None = None
+        self.phone_win: ctk.CTkToplevel | None = None
         self.login: TuyaLogin | None = None
         self.current_page: str | None = None
         self._save_job = None
@@ -296,7 +300,7 @@ class App(ctk.CTk):
 
     def _segmented(self, master, values, command) -> ctk.CTkSegmentedButton:
         return ctk.CTkSegmentedButton(master, values=list(values), command=command, height=34,
-                                      selected_color=ACCENT, selected_hover_color=ACCENT_HOVER,
+                                      selected_color=SELECTED, selected_hover_color=SELECTED_HOVER,
                                       unselected_color=CARD2, unselected_hover_color=CARD2_HOVER,
                                       fg_color=CARD2, text_color=TEXT, font=self.f_norm)
 
@@ -345,7 +349,7 @@ class App(ctk.CTk):
 
         self.nav: dict[str, tuple] = {}
         for name, glyph, _ in PAGES:
-            normal, active = self._glyph(glyph, DIM, 20), self._glyph(glyph, WHITE, 20)
+            normal, active = self._glyph(glyph, DIM, 20), self._glyph(glyph, TEXT, 20)
             btn = ctk.CTkButton(sb, text=("   " + name) if normal else name, image=normal, compound="left",
                                 anchor="w", height=46, corner_radius=12, fg_color="transparent",
                                 hover_color=CARD2_HOVER, text_color=TEXT, font=self.f_nav,
@@ -383,9 +387,8 @@ class App(ctk.CTk):
         self.current_page = name
         for n, (btn, normal, active) in self.nav.items():
             sel = n == name
-            btn.configure(fg_color=ACCENT if sel else "transparent",
-                          hover_color=ACCENT_HOVER if sel else CARD2_HOVER,
-                          text_color=WHITE if sel else TEXT, image=active if sel else normal)
+            btn.configure(fg_color=SELECTED if sel else "transparent",
+                          hover_color=SELECTED_HOVER if sel else CARD2_HOVER, image=active if sel else normal)
         self.lbl_page_title.configure(text=name)
         self.lbl_page_sub.configure(text=next(s for n, _, s in PAGES if n == name))
         if self.cfg["tab"] != name:
@@ -426,7 +429,7 @@ class App(ctk.CTk):
         hero = self._card(master)
         hero.pack(fill="x", pady=(16, 0))
         hero.grid_columnconfigure(1, weight=1)
-        self._img_power_on = self._glyph(G_POWER, WHITE, 26)
+        self._img_power_on = self._glyph(G_POWER, ON_ACCENT, 26)
         self._img_power_off = self._glyph(G_POWER, DIM, 26)
         self.btn_power = ctk.CTkButton(hero, text="" if self._img_power_on else "⏻", image=self._img_power_on,
                                        width=66, height=66, corner_radius=20, font=ctk.CTkFont("Segoe UI", 22),
@@ -505,7 +508,7 @@ class App(ctk.CTk):
     @staticmethod
     def _style_chip(chip: ctk.CTkButton, selected: bool, **extra) -> None:
         chip.configure(fg_color=ACCENT if selected else CARD2, hover_color=ACCENT_HOVER if selected else CARD2_HOVER,
-                       text_color=WHITE if selected else TEXT, **extra)
+                       text_color=ON_ACCENT if selected else TEXT, **extra)
 
     def _selected_lights(self) -> set[str]:
         return {k for k, _ in self._lights() if self.cfg["targets"].get(k, True)}
@@ -612,7 +615,7 @@ class App(ctk.CTk):
         light = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2] > 150
         b = ctk.CTkButton(master, text=name, height=48, corner_radius=14, fg_color=hx,
                           hover_color=_hex(_mix(rgb, (255, 255, 255), 0.2)),
-                          text_color="#16161d" if light else WHITE, font=self.f_tile,
+                          text_color="#161616" if light else WHITE, font=self.f_tile,
                           border_width=3, border_color=CARD2, command=command)
         self.tiles[name] = b
         return b
@@ -844,7 +847,7 @@ class App(ctk.CTk):
         dot.pack(side="left")
         sub = ctk.CTkLabel(stat, text="", font=self.f_small, text_color=DIM, anchor="w", height=16)
         sub.pack(side="left", padx=(5, 0))
-        sw = ctk.CTkSwitch(card, text="", width=46, progress_color=ACCENT,
+        sw = ctk.CTkSwitch(card, text="", width=46, progress_color=SWITCH_ON,
                            command=lambda: self._on_device_switch(key, sw))
         sw.grid(row=0, column=2, rowspan=2, padx=(6, 12), pady=(14, 0), sticky="n")
         return card, {"dot": dot, "sub": sub, "sw": sw, "state": None}
@@ -967,7 +970,7 @@ class App(ctk.CTk):
             box.pack(fill="x", padx=18, pady=5)
             top = ctk.CTkFrame(box, fg_color="transparent")
             top.pack(fill="x", padx=12, pady=(10, 2))
-            sw = ctk.CTkSwitch(top, text=title, font=self.f_norm, text_color=TEXT, progress_color=ACCENT)
+            sw = ctk.CTkSwitch(top, text=title, font=self.f_norm, text_color=TEXT, progress_color=SWITCH_ON)
             if data["enabled"]:
                 sw.select()
             sw.pack(side="left")
@@ -1011,7 +1014,7 @@ class App(ctk.CTk):
         ctk.CTkButton(row, text="Zapomnij", height=38, width=100, corner_radius=12, font=self.f_norm, fg_color=CARD2,
                       hover_color=CARD2_HOVER, text_color=TEXT, command=self._forget_device).pack(side="left", padx=8)
         self.sw_auto = ctk.CTkSwitch(left, text="Łącz automatycznie przy starcie", font=self.f_norm, text_color=TEXT,
-                                     progress_color=ACCENT, command=self._on_auto_connect)
+                                     progress_color=SWITCH_ON, command=self._on_auto_connect)
         if self.cfg["auto_connect"]:
             self.sw_auto.select()
         self.sw_auto.pack(anchor="w", padx=20, pady=(14, 2))
@@ -1023,7 +1026,7 @@ class App(ctk.CTk):
         current = next((lbl for lbl, k in self.variant_labels.items() if k == self.cfg["variant"]), "Automatycznie")
         self.opt_variant = ctk.CTkOptionMenu(left, values=list(self.variant_labels), command=self._on_variant,
                                              font=self.f_norm, height=34, fg_color=CARD2, button_color=CARD2_HOVER,
-                                             button_hover_color=ACCENT, text_color=TEXT)
+                                             button_hover_color=SELECTED_HOVER, text_color=TEXT)
         self.opt_variant.set(current)
         self.opt_variant.pack(fill="x", padx=20, pady=(6, 0))
 
@@ -1031,17 +1034,17 @@ class App(ctk.CTk):
                     "Mały panel z włącznikiem, jasnością, grupami i kolorami. Przeciągnij go za nagłówek.",
                     pady=(22, 2))
         self.sw_widget = ctk.CTkSwitch(left, text="Pokaż widget", font=self.f_norm, text_color=TEXT,
-                                       progress_color=ACCENT, command=self._on_widget_switch)
+                                       progress_color=SWITCH_ON, command=self._on_widget_switch)
         if self.cfg["widget"]:
             self.sw_widget.select()
         self.sw_widget.pack(anchor="w", padx=20, pady=(6, 2))
         self.sw_topmost = ctk.CTkSwitch(left, text="Zawsze na wierzchu (zamiast na pulpicie)", font=self.f_norm,
-                                        text_color=TEXT, progress_color=ACCENT, command=self._on_topmost_switch)
+                                        text_color=TEXT, progress_color=SWITCH_ON, command=self._on_topmost_switch)
         if self.cfg["widget_topmost"]:
             self.sw_topmost.select()
         self.sw_topmost.pack(anchor="w", padx=20, pady=2)
         self.sw_autostart = ctk.CTkSwitch(left, text="Uruchamiaj z Windows (sam widget)", font=self.f_norm,
-                                          text_color=TEXT, progress_color=ACCENT, command=self._on_autostart_switch)
+                                          text_color=TEXT, progress_color=SWITCH_ON, command=self._on_autostart_switch)
         if system.autostart_enabled():
             self.sw_autostart.select()
         self.sw_autostart.pack(anchor="w", padx=20, pady=(2, 20))
@@ -1052,12 +1055,49 @@ class App(ctk.CTk):
         self.seg_theme = self._segmented(right, THEMES, self._on_theme)
         self.seg_theme.set(self.cfg["theme"] if self.cfg["theme"] in THEMES else "Ciemny")
         self.seg_theme.pack(fill="x", padx=20, pady=(6, 0))
+        self._title(right, "Telefon", "Przenieś taśmę, żarówki i grupy do aplikacji ELK LED na Androida.",
+                    pady=(22, 2))
+        ctk.CTkButton(right, text="Pokaż kod dla telefonu", height=38, corner_radius=12, font=self.f_norm,
+                      fg_color=ACCENT, hover_color=ACCENT_HOVER, command=self.open_phone_code).pack(
+            anchor="w", padx=20, pady=(8, 0))
         self._title(right, "Dziennik", pady=(22, 6))
         self.txt_log = ctk.CTkTextbox(right, font=ctk.CTkFont("Consolas", 11), fg_color=CARD2, text_color=TEXT,
                                       wrap="word", corner_radius=12)
         self.txt_log.pack(fill="both", expand=True, padx=20, pady=(0, 20))
         self.txt_log.configure(state="disabled")
         self._update_saved_label()
+
+    # ================================================================ kod dla telefonu
+    def open_phone_code(self) -> None:
+        if not self.cfg["bulbs"] and not self.cfg["address"]:
+            self._toast("Najpierw dodaj światła")
+            return
+        code = transfer_code(self.cfg)
+        if len(code) > MAX_LENGTH:
+            self._toast("Za dużo świateł na jeden kod")
+            return
+        if self.phone_win is not None and self.phone_win.winfo_exists():
+            self.phone_win.destroy()  # światła mogły się zmienić, więc kod powstaje od nowa
+        w = ctk.CTkToplevel(self, fg_color=BG)
+        w.title("Kod dla telefonu")
+        w.geometry(f"460x600+{self.winfo_rootx() + 300}+{self.winfo_rooty() + 40}")
+        w.resizable(False, False)
+        w.transient(self)
+        if self._ico:
+            w.after(250, lambda: w.iconbitmap(self._ico))
+        w.after(150, w.lift)
+        w.after(200, w.focus_force)
+        self.phone_win = w
+        ctk.CTkLabel(w, text="Zeskanuj w telefonie", font=self.f_title, text_color=TEXT, anchor="w").pack(
+            fill="x", padx=20, pady=(18, 4))
+        ctk.CTkLabel(w, text="W aplikacji ELK LED na telefonie wejdź w Urządzenia i dotknij "
+                             "„Skanuj kod z komputera”.", font=self.f_norm, text_color=TEXT, anchor="w",
+                     justify="left", wraplength=420).pack(fill="x", padx=20)
+        self._phone_image = ctk.CTkImage(_qr_image(code, border=4), size=(420, 420))
+        ctk.CTkLabel(w, text="", image=self._phone_image).pack(pady=16)
+        ctk.CTkLabel(w, text="W kodzie są klucze żarówek. Nie rób mu zdjęć i nikomu go nie wysyłaj.",
+                     font=self.f_small, text_color=DIM, anchor="w", justify="left", wraplength=420).pack(
+            fill="x", padx=20)
 
     # ================================================================ okno wyszukiwania taśmy
     def open_scanner(self) -> None:
@@ -1340,7 +1380,7 @@ class App(ctk.CTk):
         elif self.conn_state in ("connecting", "reconnecting"):
             self.btn_connect.configure(text="Anuluj", fg_color=CARD, hover_color=CARD2_HOVER, text_color=TEXT)
         else:
-            self.btn_connect.configure(text="Połącz", fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=WHITE)
+            self.btn_connect.configure(text="Połącz", fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ON_ACCENT)
 
     def _toggle_connection(self) -> None:
         if self.conn_state in ("connected", "connecting", "reconnecting"):
@@ -1433,7 +1473,7 @@ class App(ctk.CTk):
 
     def _update_power_ui(self) -> None:
         if self.power_on:
-            self.btn_power.configure(fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=WHITE,
+            self.btn_power.configure(fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ON_ACCENT,
                                      image=self._img_power_on)
         else:
             self.btn_power.configure(fg_color=CARD2, hover_color=CARD2_HOVER, text_color=DIM,
@@ -1532,7 +1572,7 @@ class App(ctk.CTk):
             self.btn_sleep.configure(text="Anuluj", fg_color=CARD2, hover_color=CARD2_HOVER, text_color=TEXT)
         else:
             self.sleep_deadline = None
-            self.btn_sleep.configure(text="Start", fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=WHITE)
+            self.btn_sleep.configure(text="Start", fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ON_ACCENT)
         self._tick_sleep()
 
     def _tick_sleep(self) -> None:
@@ -1545,7 +1585,7 @@ class App(ctk.CTk):
         if left <= 0:
             self.sleep_deadline = None
             self._sleep_fired = True
-            self.btn_sleep.configure(text="Start", fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=WHITE)
+            self.btn_sleep.configure(text="Start", fg_color=ACCENT, hover_color=ACCENT_HOVER, text_color=ON_ACCENT)
             self.lbl_sleep.configure(text="0:00", text_color=DIM)
             self.lbl_sleep_sub.configure(text="światła wyłączone przez wyłącznik czasowy")
             self._set_power(False)

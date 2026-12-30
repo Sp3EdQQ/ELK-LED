@@ -14,7 +14,7 @@ import customtkinter as ctk
 from . import protocol as P
 from .graphics import icon_image, make_icon
 from .theme import (ACCENT, ACCENT_HOVER, CARD, CARD2, CARD2_HOVER, DIM, G_CLOSE, G_OPEN, G_POWER, G_SUN, GREY,
-                    PALETTE, TEXT, WHITE, WHITES, mix, to_hex)
+                    ON_ACCENT, PALETTE, TEXT, WHITES, mix, to_hex)
 
 if TYPE_CHECKING:
     from .gui import App
@@ -92,7 +92,7 @@ class DesktopWidget(ctk.CTkToplevel):
         title.pack(side="left", padx=(6, 0))
         self._icon_button(head, G_CLOSE, "✕", self.app.hide_widget)
         self._icon_button(head, G_OPEN, "⤢", self.app.show_main)
-        self._img_on = self._glyph(G_POWER, WHITE, 15)
+        self._img_on = self._glyph(G_POWER, ON_ACCENT, 15)
         self._img_off = self._glyph(G_POWER, DIM, 15)
         self.btn_power = ctk.CTkButton(head, text="" if self._img_on else "⏻", image=self._img_on, width=34, height=28,
                                        corner_radius=10, command=self.app._toggle_power)
