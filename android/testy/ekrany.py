@@ -61,7 +61,8 @@ def shot(name: str):
 
 
 def swipe_up():
-    sh(f"input swipe {W // 2} {H * 3 // 4} {W // 2} {H // 4} 400")
+    # przy krawędzi, bo przesunięcie po kole barw wybiera kolor
+    sh(f"input swipe {W // 25} {H * 3 // 4} {W // 25} {H // 4} 400")
     time.sleep(1)
 
 
