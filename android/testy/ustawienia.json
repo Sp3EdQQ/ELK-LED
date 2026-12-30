@@ -1,0 +1,8 @@
+{
+  "bulbs": [
+    {"id": "test0000000000000033", "name": "Salon lewa", "key": "0123456789abcdef", "ip": "127.0.0.1", "version": "3.3"},
+    {"id": "test0000000000000034", "name": "Salon prawa", "key": "fedcba9876543210", "ip": "127.0.0.1", "version": "3.4"},
+    {"id": "test0000000000000035", "name": "Sypialnia", "key": "00ff11ee22dd33cc", "ip": "127.0.0.1", "version": "3.5"},
+    {"id": "test0000000000000036", "name": "Biurko", "key": "aabbccddeeff0011", "ip": "127.0.0.1", "version": "3.5"}
+  ]
+}
