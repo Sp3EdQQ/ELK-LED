@@ -14,23 +14,37 @@
 
 ## What it does
 
-Do you have an LED strip and colour bulbs, each with its own phone app? This program controls them together from your computer.
+Do you have an LED strip and colour bulbs, each with its own phone app? This program controls them together, from your computer and from your phone.
 
-Click **Niebieski** (Blue) and the strip and every bulb turn blue. You can also put lights into a group, such as “Living room”, and change only that group. A small panel on the desktop lets you change the colour without opening the window.
+Click **Niebieski** (Blue) and the strip and every bulb turn blue. You can also put lights into a group, such as “Living room”, and change only that group. On the computer, a small panel on the desktop lets you change the colour without opening the window.
 
-The strip's app doesn't know about your bulbs, and the bulbs' app can't see the strip. Here everything is in one place, along with a sleep timer.
+The strip's app doesn't know about your bulbs, and the bulbs' app can't see the strip. Here everything is in one place, along with the hours when the strip turns on and off.
 
 ## How to install
+
+The strip must have an ELK-BLEDOM controller. Bulbs must already be added in the Smart Life or Tuya Smart app. Just a strip or just bulbs is fine.
+
+Both programs are in Polish. The button names below come with a translation.
+
+### On the computer
 
 1. Download **ElkLED.exe** from the [latest release](https://github.com/Sp3EdQQ/ELK-LED/releases/latest) and move it to where you want to keep it.
 2. Run it. If Windows shows a warning, click **More info**, then **Run anyway**. It appears because the program has no paid signature.
 3. When Windows asks about network access, allow **private networks**. Without it the program can't find the bulbs.
 
-You need Windows 10 or 11. The strip must have an ELK-BLEDOM controller, and the computer needs Bluetooth. Bulbs must already be added in the Smart Life or Tuya Smart app. Just a strip or just bulbs is fine.
+You need Windows 10 or 11, and Bluetooth in the computer if you have a strip.
 
-The program is in Polish. The button names below come with a translation.
+### On the phone
+
+1. On your phone, open the [Android release](https://github.com/Sp3EdQQ/ELK-LED/releases/tag/android-v1.0.0) and download **ElkLED.apk**.
+2. Open the downloaded file. If Android asks, allow your browser to install apps. It asks because the app doesn't come from the Play Store.
+3. Confirm the installation.
+
+You need Android 8 or newer. The strip connects straight from the phone. Bulbs are moved over from the program on the computer, because that is what downloads their keys.
 
 ## How to use
+
+### On the computer
 
 1. **Connect the strip.** On first start the program looks for it. Click **Połącz** (Connect) next to yours, for example `ELK-BLEDOM07`. Next time it connects by itself.
 2. **Add the bulbs.** In the **Urządzenia** (Devices) tab click **Dodaj żarówki** (Add bulbs) and enter your user code. You'll find it on your phone: Me → Settings → Account and Security → User Code. Then click **Pokaż kod QR** (Show QR code) and scan it with the same app. You only do this once.
@@ -39,27 +53,38 @@ The program is in Polish. The button names below come with a translation.
 
 From now on, pick a group and click a colour. While the panel is on, closing the window only hides it and the program stays next to the clock. In the **Timer** tab you can turn the lights off after a while and set the hours when the strip turns on and off, which work even with the computer off.
 
+### On the phone
+
+1. **Move the lights from the computer.** In the program on the computer open **Ustawienia** (Settings) and click **Pokaż kod dla telefonu** (Show the code for the phone). On the phone open **Urządzenia** (Devices) and tap **Skanuj kod z komputera** (Scan the code from the computer). Bulbs, the strip, groups and favourite colours move over.
+2. **Connect the strip.** If you only have a strip, skip the code, tap **Szukaj taśmy** (Look for the strip) and pick yours. First click **Rozłącz** (Disconnect) in the program on the computer.
+3. **Change the colour.** In the **Kolor** (Colour) tab select lights or a group and tap a colour.
+
+The phone must be on the same Wi-Fi network as the bulbs. When you leave the app it lets go of the strip, so the computer can connect to it. In the **Timer** tab you set the hours when the strip turns on and off. The phone app has no sleep timer and no panel.
+
 ## Help
 
-- **The strip doesn't show up:** close the strip's app on your phone, because the strip accepts only one connection at a time. Check Bluetooth and the power supply too.
-- **The strip is connected but doesn't change colour:** in **Ustawienia** (Settings) choose another **Wariant protokołu** (Protocol variant).
+- **The strip doesn't show up:** the strip accepts only one connection at a time. Close its own app on your phone and click **Rozłącz** (Disconnect) in the program on the computer. Check Bluetooth and the power supply too.
+- **The strip is connected but doesn't change colour:** choose another **Wariant protokołu** (Protocol variant). On the computer it is in **Ustawienia** (Settings), on the phone in **Urządzenia** (Devices).
 - **A bulb has no connection:** in **Urządzenia** (Devices) click **Szukaj żarówek w sieci** (Look for bulbs on the network). If the log says “zły klucz” (wrong key), click **Pobierz klucze ponownie** (Download the keys again).
+- **Bulbs work on the computer but not on the phone:** connect the phone to the same Wi-Fi and in **Urządzenia** tap **Szukaj w sieci** (Look on the network). After downloading the keys again on the computer, scan the code once more.
 - **The QR code doesn't work in another brand's app, such as Setti+:** the bulb has to move to Smart Life. Remove it from the old app or reset it with the switch (on-off-on-off-on, and once more if it doesn't blink), then in Smart Life choose + → Add Device and enter your 2.4 GHz Wi-Fi password. If you control it through Google Home, link Smart Life there.
 - **The panel disappears after Win+D:** in **Ustawienia** turn on **Zawsze na wierzchu** (Always on top).
 - **The program is “already running”:** start it once more and its window opens.
 - **Something else:** [describe the problem](https://github.com/Sp3EdQQ/ELK-LED/issues).
-- **Updating:** right-click the icon next to the clock, choose **Zakończ** (Quit) and replace the exe file. Your settings stay.
-- **Removing:** turn off **Uruchamiaj z Windows**, choose **Zakończ**, then delete the exe file and the `%APPDATA%\ElkLED` folder. That folder also holds the bulbs' keys.
+- **Updating on the computer:** right-click the icon next to the clock, choose **Zakończ** (Quit) and replace the exe file. Your settings stay.
+- **Updating on the phone:** download the new apk file and open it. Your settings stay.
+- **Removing from the computer:** turn off **Uruchamiaj z Windows**, choose **Zakończ**, then delete the exe file and the `%APPDATA%\ElkLED` folder. That folder also holds the bulbs' keys.
+- **Removing from the phone:** uninstall the app. The bulbs' keys go with it.
 
 ## Technology
 
-The program is written in Python, with a CustomTkinter window. It talks to the strip over Bluetooth LE (`bleak`) and to the bulbs over your home network (`tinytuya`). It connects to the internet only once, to download the bulbs' keys.
+The Windows program is written in Python, with a CustomTkinter window. It talks to the strip over Bluetooth LE (`bleak`) and to the bulbs over your home network (`tinytuya`). It connects to the internet only once, to download the bulbs' keys. The Android app is Kotlin and Jetpack Compose. It has its own implementation of the strip's and the bulbs' protocols and never connects to the internet.
 
 ### Bulbs without the cloud
 
 Programs for smart bulbs often control them through the maker's server. Without internet you then can't even change the colour of your desk lamp.
 
-This program signs in with a QR code (`tuya-device-sharing-sdk`), downloads the keys and closes the session. The keys are saved only on your computer. After that it connects to each bulb directly, using the Tuya 3.3–3.5 protocol on TCP port 6668.
+This program signs in with a QR code (`tuya-device-sharing-sdk`), downloads the keys and closes the session. The keys are saved on your computer and reach the phone only through the QR code shown on the screen. After that it connects to each bulb directly, using the Tuya 3.3–3.5 protocol on TCP port 6668.
 
 | | Through the cloud | This program |
 |---|---|---|
@@ -84,15 +109,25 @@ Controllers from different batches use slightly different commands, so the progr
 | Set the clock | `7E 00 83 HH MM SS DD 00 EF` |
 | Schedule | `7E 00 82 HH MM 00 00/01 DAYS EF` |
 
+### Two programs, the same commands
+
+Two separate versions easily drift apart: the same colour looks different from the phone and from the computer. So on every change GitHub calculates frames and colours with the Windows program and compares the Android app with them. Then it runs the app in an emulator and checks what reached simulated bulbs using versions 3.3, 3.4 and 3.5.
+
 ### Building from source
 
-You need [Python 3](https://www.python.org/downloads/). `start.bat` installs the libraries into a `.venv` folder and starts the program. To build the exe:
+For the Windows program you need [Python 3](https://www.python.org/downloads/). `start.bat` installs the libraries into a `.venv` folder and starts the program. To build the exe:
 
 ```powershell
 .\build_exe.bat
 ```
 
-The finished file appears in `dist\ElkLED.exe`. The code is in the `elkled` folder: `gui.py` is the window, `widget.py` the panel, `ble.py` and `protocol.py` the strip, and `tuya.py` the bulbs.
+The finished file appears in `dist\ElkLED.exe`. The Android app needs JDK 17 and Android SDK 36. In the `android` folder run:
+
+```powershell
+.\gradlew.bat assembleRelease
+```
+
+The APK appears in `android\app\build\outputs\apk\release`, signed with a test key. The Windows program's code is in the `elkled` folder: `gui.py` is the window, `widget.py` the panel, `ble.py` and `protocol.py` the strip, and `tuya.py` the bulbs. The Android app's code is in the `android` folder.
 
 ### Thanks
 
@@ -100,5 +135,6 @@ The finished file appears in `dist\ElkLED.exe`. The code is in the `elkled` fold
 - [tinytuya](https://github.com/jasonacox/tinytuya) and [tuya-device-sharing-sdk](https://github.com/tuya/tuya-device-sharing-sdk): bulbs
 - [bleak](https://github.com/hbldh/bleak): Bluetooth LE
 - [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) and [pystray](https://github.com/moses-palmer/pystray): window and tray icon
+- [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded): code scanner on the phone
 
 This is an independent project, not affiliated with the makers of ELK controllers, the Setti+ brand or Tuya. Trade names belong to their owners.

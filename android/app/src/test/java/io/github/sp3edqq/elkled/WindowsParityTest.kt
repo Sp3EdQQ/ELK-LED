@@ -5,6 +5,7 @@ import com.google.zxing.RGBLuminanceSource
 import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.qrcode.QRCodeReader
 import io.github.sp3edqq.elkled.core.*
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
@@ -21,25 +22,26 @@ class WindowsParityTest {
 
     @Before fun needsReference() = assumeTrue(dir != null)
 
+    private fun JSONArray.items(): List<Any> = (0 until length()).map(::get)
     private fun ByteArray.hex() = joinToString("") { "%02x".format(it) }
 
     @Test fun `ramki Bluetooth`() {
         val frames = data.getJSONObject("frames")
-        assertEquals(StripVariant.entries.map { it.key }.toSet(), frames.keySet())
+        assertEquals(StripVariant.entries.map { it.key }.toSet(), frames.keys().asSequence().toSet())
         for (v in StripVariant.entries) {
             val got = listOf(v.power(true), v.power(false), v.color(Rgb(1, 128, 255)), v.brightness(50)).map { it.hex() }
-            assertEquals(v.key, frames.getJSONArray(v.key).toList(), got)
+            assertEquals(v.key, frames.getJSONArray(v.key).items(), got)
         }
         assertEquals(data.getString("time"), ElkProtocol.syncTime(GregorianCalendar(2026, Calendar.DECEMBER, 27, 23, 5, 9)).hex())
         val schedule = listOf(ElkProtocol.schedule(true, 7, 30, 0b0011111, true), ElkProtocol.schedule(false, 23, 0, 0x7F, false))
-        assertEquals(data.getJSONArray("schedule").toList(), schedule.map { it.hex() })
+        assertEquals(data.getJSONArray("schedule").items(), schedule.map { it.hex() })
     }
 
     @Test fun kolory() {
         val kelvin = data.getJSONObject("kelvin")
-        for (k in kelvin.keySet()) assertEquals(k, kelvin.getString(k), Rgb.kelvin(k.toInt()).hex)
-        for (row in data.getJSONArray("hsv")) {
-            row as org.json.JSONArray
+        for (k in kelvin.keys()) assertEquals(k, kelvin.getString(k), Rgb.kelvin(k.toInt()).hex)
+        for (row in data.getJSONArray("hsv").items()) {
+            row as JSONArray
             val mine = Rgb.hsv(row.getDouble(0), row.getDouble(1))
             val theirs = Rgb.parse(row.getString(2))!!
             // Python zaokrągla połówki do parzystej, stąd różnica o 1
