@@ -1,170 +1,79 @@
-<div align="center">
-
 # ELK LED
 
-**Jeden kolor dla taśmy LED i żarówek Wi-Fi — jednym kliknięciem.**
+<a href="README.md"><img src="zrzuty/jezyk/pl-wybrany.svg" alt="Polski (wybrany)" height="34"></a> <a href="README.en.md"><img src="zrzuty/jezyk/en.svg" alt="English" height="34"></a>
 
-Aplikacja na Windows, która steruje taśmami LED **ELK-BLEDOM** przez Bluetooth
-i żarówkami **Tuya / Smart Life** przez Wi-Fi z jednego miejsca, a także z widgetu na pulpicie.
+![Okno programu: włącznik, jasność i wybór świateł u góry, koło barw i kafelki kolorów poniżej](zrzuty/okno.png)
 
-![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
-![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-0082FC?logo=bluetooth&logoColor=white)
-![Tuya](https://img.shields.io/badge/Tuya-sterowanie%20lokalne-FF4800)
-![Język](https://img.shields.io/badge/j%C4%99zyk-polski-DC143C)
+## Spis treści
 
-<img src="docs/banner.png" alt="ELK LED – główne okno i widget na pulpicie" width="100%">
+- [Co robi ten program](#co-robi-ten-program)
+- [Jak zainstalować](#jak-zainstalować)
+- [Jak używać](#jak-używać)
+- [Pomoc](#pomoc)
+- [Technologia](#technologia)
 
-</div>
+## Co robi ten program
 
----
+Masz taśmę LED i kolorowe żarówki, a każdą z nich ustawiasz w innej aplikacji na telefonie? Ten program steruje nimi razem z komputera.
 
-## Co potrafi
+Klikasz **Niebieski** i taśma oraz wszystkie żarówki świecą na niebiesko. Możesz też połączyć światła w grupę, na przykład „Salon”, i zmieniać tylko ją. Mały panel na pulpicie pozwala zmienić kolor bez otwierania okna.
 
-- 🎨 **Jeden kolor na wszystko**: kliknij *Niebieski*, a taśma i wszystkie żarówki świecą na niebiesko.
-- 🏠 **Grupy świateł**, np. *Salon*, *Sypialnia*, *Biurko*: wybierasz grupę, potem kolor, a reszta zostaje bez zmian.
-- 💡 **Prawdziwa biel**: żarówki przełączają się na białe diody (2700–6500 K), a taśma RGB miesza biel z kolorów.
-- 🔆 **Włącznik i jasność** dla zaznaczonych świateł, a w zakładce *Urządzenia* włączanie każdego osobno.
-- 📌 **Widget na pulpicie**: mały panel z kolorami, grupami i jasnością. Leży na pulpicie jak gadżet albo zawsze na wierzchu.
-- 🖥️ **Działa w tle**: ikona przy zegarze i opcjonalny autostart z Windows (wtedy uruchamia się sam widget).
-- ⏱️ **Wyłącznik czasowy** (15–120 min) i **harmonogram w sterowniku taśmy**, który działa nawet przy wyłączonym komputerze.
-- 🔒 **Żarówki sterowane lokalnie**: klucze pobierasz raz kodem QR, a potem nic nie idzie przez chmurę.
-- 🌗 Motyw **ciemny**, **jasny** lub **systemowy**.
+Aplikacja od taśmy nie zna Twoich żarówek, a aplikacja od żarówek nie widzi taśmy. Tutaj wszystko jest w jednym miejscu, razem z wyłącznikiem czasowym.
 
-## Zrzuty ekranu
+## Jak zainstalować
 
-### Kolor
-Górny panel jest wspólny dla całej aplikacji: włącznik, jasność, świecący podgląd koloru oraz wybór
-grup i świateł. Poniżej są kafelki kolorów, biel, własny kolor z koła i ulubione.
+1. Pobierz **ElkLED.exe** z [najnowszego wydania](https://github.com/Sp3EdQQ/ELK-LED/releases/latest) i przenieś go tam, gdzie ma zostać.
+2. Uruchom go. Jeśli Windows pokaże ostrzeżenie, kliknij **Więcej informacji**, a potem **Uruchom mimo to**. Pojawia się, bo program nie ma płatnego podpisu.
+3. Gdy Windows zapyta o dostęp do sieci, zezwól na **sieci prywatne**. Bez tego program nie znajdzie żarówek.
 
-<img src="docs/screenshots/kolor.png" alt="Zakładka Kolor" width="100%">
+Potrzebny jest Windows 10 lub 11. Taśma musi mieć sterownik ELK-BLEDOM, a komputer Bluetooth. Żarówki muszą być dodane w aplikacji Smart Life albo Tuya Smart. Wystarczy sama taśma albo same żarówki.
 
-### Grupy i urządzenia
+## Jak używać
 
-<table>
-  <tr>
-    <td width="68%"><img src="docs/screenshots/urzadzenia.png" alt="Zakładka Urządzenia z grupami"></td>
-    <td width="32%"><img src="docs/screenshots/grupa.png" alt="Edycja grupy"></td>
-  </tr>
-  <tr>
-    <td>Grupy, stan połączenia i włączanie każdego światła osobno.</td>
-    <td>Tworzenie grupy: nazwa i światła.</td>
-  </tr>
-</table>
+1. **Połącz taśmę.** Przy pierwszym uruchomieniu program sam jej szuka. Kliknij **Połącz** przy swojej, na przykład `ELK-BLEDOM07`. Następnym razem połączy się sama.
+2. **Dodaj żarówki.** W zakładce **Urządzenia** kliknij **Dodaj żarówki** i wpisz kod użytkownika. Znajdziesz go w telefonie: Ja → Ustawienia → Konto i bezpieczeństwo → Kod użytkownika. Potem kliknij **Pokaż kod QR** i zeskanuj go tą samą aplikacją. Robisz to tylko raz.
+3. **Zrób grupę.** Kliknij **+ Nowa grupa**, wpisz nazwę i zaznacz światła.
+4. **Włącz panel.** Kliknij **Widget na pulpicie**. W zakładce **Ustawienia** możesz zaznaczyć **Uruchamiaj z Windows (sam widget)**.
 
-### Widget na pulpicie
+Od teraz wybierasz grupę i klikasz kolor. Gdy panel jest włączony, zamknięcie okna tylko je chowa, a program zostaje przy zegarze. W zakładce **Timer** ustawisz wyłączenie świateł po czasie oraz godziny włączania i wyłączania taśmy, które działają nawet przy wyłączonym komputerze.
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/widget.png" alt="Widget – ciemny motyw" width="276"></td>
-    <td align="center"><img src="docs/screenshots/widget-jasny.png" alt="Widget – jasny motyw" width="276"></td>
-  </tr>
-  <tr>
-    <td align="center">Ciemny motyw</td>
-    <td align="center">Jasny motyw</td>
-  </tr>
-</table>
+## Pomoc
 
-### Timer i ustawienia
+- **Nie widać taśmy:** zamknij aplikację taśmy w telefonie, bo taśma przyjmuje tylko jedno połączenie naraz. Sprawdź też Bluetooth i zasilanie.
+- **Taśma jest połączona, ale nie zmienia koloru:** w **Ustawieniach** wybierz inny **Wariant protokołu**.
+- **Żarówka nie ma połączenia:** w **Urządzeniach** kliknij **Szukaj żarówek w sieci**. Jeśli dziennik pokazuje „zły klucz”, kliknij **Pobierz klucze ponownie**.
+- **Kod QR nie działa w aplikacji innej marki, np. Setti+:** żarówkę trzeba przenieść do Smart Life. Usuń ją ze starej aplikacji albo zresetuj włącznikiem (wł.-wył.-wł.-wył.-wł., a gdy nie miga, jeszcze raz), a potem w Smart Life wybierz + → Dodaj urządzenie i podaj hasło do Wi-Fi 2,4 GHz. Jeśli sterujesz nią przez Google Home, połącz w nim Smart Life.
+- **Panel znika po Win+D:** w **Ustawieniach** włącz **Zawsze na wierzchu**.
+- **Program „już działa”:** uruchom go jeszcze raz, a otworzy się jego okno.
+- **Coś innego:** [opisz problem](https://github.com/Sp3EdQQ/ELK-LED/issues).
+- **Aktualizacja:** kliknij ikonę przy zegarze prawym przyciskiem, wybierz **Zakończ** i podmień plik exe. Ustawienia zostają.
+- **Usuwanie:** wyłącz **Uruchamiaj z Windows**, wybierz **Zakończ**, usuń plik exe i folder `%APPDATA%\ElkLED`. W tym folderze są też klucze żarówek.
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/timer.png" alt="Zakładka Timer"></td>
-    <td width="50%"><img src="docs/screenshots/ustawienia.png" alt="Zakładka Ustawienia"></td>
-  </tr>
-</table>
+## Technologia
 
-<details>
-<summary><b>Jasny motyw</b></summary>
-<br>
-<img src="docs/screenshots/kolor-jasny.png" alt="Jasny motyw" width="100%">
-</details>
+Program jest napisany w Pythonie, z oknem w CustomTkinter. Z taśmą rozmawia przez Bluetooth LE (`bleak`), a z żarówkami w sieci domowej (`tinytuya`). Z internetem łączy się tylko raz, przy pobieraniu kluczy żarówek.
 
-## Instalacja
+### Żarówki bez chmury
 
-### Gotowy program (najprościej)
+Programy do żarówek często sterują nimi przez serwer producenta. Wtedy bez internetu nie zmienisz nawet koloru lampki na biurku.
 
-1. Pobierz **`ElkLED.exe`** z sekcji [**Releases**](../../releases). Nie potrzebujesz Pythona.
-2. Uruchom. Windows SmartScreen może ostrzec przed nieznanym wydawcą: kliknij
-   *Więcej informacji → Uruchom mimo to*.
-3. Przy pierwszym wyszukiwaniu żarówek Windows zapyta o dostęp do sieci: zezwól na **sieci prywatne**.
+Ten program loguje się kodem QR (`tuya-device-sharing-sdk`), pobiera klucze i zamyka sesję. Klucze zapisuje tylko na komputerze. Potem łączy się z każdą żarówką bezpośrednio, protokołem Tuya 3.3–3.5 na porcie TCP 6668.
 
-### Z kodu źródłowego
+| | Przez chmurę | Ten program |
+|---|---|---|
+| Bez internetu | nie działa | działa |
+| Droga polecenia | przez serwer producenta | w sieci domowej |
+| Logowanie | stałe | raz, po klucze |
 
-```bash
-git clone <adres-repozytorium>
-cd led
-start.bat
-```
+Żarówki szuka przez rozgłoszenia UDP (6666, 6667, 7000). Gdy blokuje je zapora, sprawdza port 6668 w sieci lokalnej i dopasowuje żarówkę po kluczu. Każda żarówka ma osobny wątek i stałe połączenie. Używane punkty danych: `20` włącznik, `21` tryb, `22` jasność, `23` temperatura bieli, `24` kolor HSV.
 
-`start.bat` za pierwszym razem tworzy środowisko `.venv`, instaluje biblioteki z
-`requirements.txt` i uruchamia aplikację bez okna konsoli. Ręcznie:
+### Taśma, która nadąża za myszą
 
-```bash
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\pythonw ElkLED.pyw
-```
+Przeciąganie po kole barw daje dziesiątki kolorów na sekundę. Sterownik taśmy wykonywałby je po kolei i zostawał w tyle. Tutaj najnowsze polecenie zastępuje te, które jeszcze czekają, więc taśma pokazuje aktualny kolor.
 
-### Własny plik exe
+Sterowniki z różnych partii różnią się poleceniami, dlatego program sam dobiera wariant. Zapisuje do charakterystyki `0xFFF3` w usłudze `0xFFF0`, po 9 bajtów:
 
-```bash
-build_exe.bat
-```
-
-Wynik trafi do `dist\ElkLED.exe` (jeden plik, PyInstaller).
-
-## Pierwsze kroki
-
-### 1. Taśma LED (Bluetooth)
-
-Przy pierwszym uruchomieniu otworzy się wyszukiwanie. Kliknij **Połącz** przy swojej taśmie
-(np. `ELK-BLEDOM07`). Aplikacja ją zapamięta i przy kolejnych startach połączy się sama.
-
-> [!IMPORTANT]
-> Sterownik taśmy przyjmuje **jedno połączenie naraz**. Jeśli taśma jest połączona z telefonem,
-> komputer jej nie zobaczy, więc zamknij wtedy aplikację w telefonie.
-
-### 2. Żarówki Wi-Fi (Smart Life / Tuya Smart)
-
-Komputer steruje żarówkami bezpośrednio w sieci domowej, ale potrzebuje klucza każdej żarówki.
-Klucze pobierasz **raz**:
-
-1. **Urządzenia → Dodaj żarówki**.
-2. W telefonie otwórz *Ja → Ustawienia → Konto i bezpieczeństwo → Kod użytkownika* i przepisz kod.
-3. Kliknij **Pokaż kod QR** i zeskanuj go skanerem w tej samej aplikacji.
-
-Klucze zapisują się tylko na tym komputerze (`%APPDATA%\ElkLED\config.json`).
-
-> [!NOTE]
-> Logowanie działa z kontami **Smart Life** i **Tuya Smart**. Aplikacje innych marek oparte na
-> Tuya (np. **Setti+**) pokazują po zeskanowaniu komunikat o „przeznaczonej do tego aplikacji”.
-> Żarówki trzeba wtedy przenieść do Smart Life:
-> 1. Usuń żarówkę z aplikacji producenta albo zresetuj ją włącznikiem: wł.-wył.-wł.-wył.-wł.,
->    a gdy nie miga, o jedno przełączenie więcej.
-> 2. W Smart Life: **+ → Dodaj urządzenie**, potem hasło do Wi-Fi 2,4 GHz.
-> 3. W Google Home: **+ → Działa z Google → Smart Life**.
-
-### 3. Grupy
-
-**Urządzenia → Grupy → + Nowa grupa**: wpisz nazwę i zaznacz światła. Grupę wybierasz w górnym
-panelu albo w widgecie. Samo zaznaczenie nie zmienia kolorów, robi to dopiero kliknięcie koloru.
-
-### 4. Widget
-
-Kliknij **Widget na pulpicie** w pasku bocznym. Widget przenosisz, przeciągając go za nagłówek.
-W *Ustawieniach* możesz włączyć tryb **Zawsze na wierzchu** i **Uruchamiaj z Windows**.
-Gdy widget jest włączony, krzyżyk okna tylko je chowa, a aplikacja działa dalej z ikoną przy zegarze.
-
-## Jak to działa
-
-<details>
-<summary><b>Taśma ELK-BLEDOM – Bluetooth LE</b></summary>
-
-Usługa `0xFFF0`, zapis bez potwierdzenia do charakterystyki `0xFFF3`. Każda komenda to 9 bajtów
-w ramce `7E … EF`:
-
-| Komenda | Ramka |
+| Polecenie | Ramka |
 |---|---|
 | Włącz | `7E 00 04 F0 00 01 FF 00 EF` |
 | Wyłącz | `7E 00 04 00 00 00 FF 00 EF` |
@@ -173,60 +82,21 @@ w ramce `7E … EF`:
 | Ustaw zegar | `7E 00 83 HH MM SS DD 00 EF` |
 | Harmonogram | `7E 00 82 HH MM 00 00/01 DNI EF` |
 
-Różne partie sterowników mają nieco inne ramki. Aplikacja dobiera wariant automatycznie, a w razie
-potrzeby można go zmienić w *Ustawieniach*. Komendy są kolejkowane według zasady „najnowsza
-wygrywa”, więc przeciąganie po kole barw nie zapycha sterownika.
-</details>
+### Budowanie ze źródeł
 
-<details>
-<summary><b>Żarówki Tuya – sterowanie lokalne</b></summary>
+Potrzebny jest [Python 3](https://www.python.org/downloads/). `start.bat` instaluje biblioteki do folderu `.venv` i uruchamia program. Plik exe zbudujesz tak:
 
-- **Klucze**: jednorazowe logowanie kodem QR (`tuya-device-sharing-sdk`, ta sama autoryzacja co
-  w Home Assistant). Po pobraniu kluczy sesja w chmurze jest zamykana.
-- **Sterowanie**: protokół Tuya 3.3–3.5 po TCP `6668` (`tinytuya`). Każda żarówka ma osobny wątek
-  i trwałe połączenie.
-- **Punkty danych (DP)**: `20` włącznik, `21` tryb (`white`/`colour`), `22` jasność, `23` temperatura bieli,
-  `24` kolor HSV.
-- **Wyszukiwanie IP**: rozgłoszenia UDP (`6666`/`6667`/`7000`), a gdy blokuje je zapora, skanowanie
-  portu `6668` w sieci lokalnej i dopasowanie żarówki po kluczu.
-</details>
-
-<details>
-<summary><b>Struktura kodu</b></summary>
-
+```powershell
+.\build_exe.bat
 ```
-ElkLED.pyw          punkt startowy (bez okna konsoli; --widget = sam widget)
-elkled/
-  gui.py            główne okno (customtkinter)
-  widget.py         widget na pulpit
-  system.py         ikona w zasobniku, autostart, jedna kopia programu
-  theme.py          kolory, paleta świateł, ikony
-  protocol.py       ramki BLE taśmy, warianty sterowników, konwersje kolorów
-  ble.py            połączenie z taśmą (bleak), kolejka komend, autowznawianie
-  tuya.py           żarówki: logowanie QR, sterowanie lokalne, wyszukiwanie IP
-  graphics.py       ikony, koło barw, ikona aplikacji
-  config.py         ustawienia w %APPDATA%\ElkLED\config.json
-```
-</details>
 
-## Rozwiązywanie problemów
+Gotowy plik pojawi się w `dist\ElkLED.exe`. Kod jest w folderze `elkled`: `gui.py` to okno, `widget.py` panel, `ble.py` i `protocol.py` taśma, a `tuya.py` żarówki.
 
-| Problem | Co zrobić |
-|---|---|
-| Taśma się łączy, ale nie zmienia koloru | *Ustawienia → Wariant protokołu*: wybierz inny wariant. |
-| Nie widać taśmy w wyszukiwaniu | Rozłącz telefon, sprawdź Bluetooth w Windows i zasilanie taśmy. |
-| Żarówka ma „brak połączenia” | *Urządzenia → Szukaj żarówek w sieci*. Jeśli w dzienniku jest „zły klucz”: *Pobierz klucze ponownie*. |
-| Widget znika po Win+D | *Ustawienia → Zawsze na wierzchu*. |
-| Program „już działa” | Kliknij ikonę przy zegarze albo uruchom program jeszcze raz, a otworzy się jego okno. |
+### Podziękowania
 
-## Podziękowania
+- [elkbledom](https://github.com/dave-code-ruiz/elkbledom): opis protokołu taśmy
+- [tinytuya](https://github.com/jasonacox/tinytuya) i [tuya-device-sharing-sdk](https://github.com/tuya/tuya-device-sharing-sdk): żarówki
+- [bleak](https://github.com/hbldh/bleak): Bluetooth LE
+- [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) i [pystray](https://github.com/moses-palmer/pystray): okno i ikona przy zegarze
 
-- [dave-code-ruiz/elkbledom](https://github.com/dave-code-ruiz/elkbledom): opis protokołu ELK-BLEDOM
-- [jasonacox/tinytuya](https://github.com/jasonacox/tinytuya): lokalny protokół Tuya
-- [tuya/tuya-device-sharing-sdk](https://github.com/tuya/tuya-device-sharing-sdk): logowanie kodem QR
-- [hbldh/bleak](https://github.com/hbldh/bleak): Bluetooth LE w Pythonie
-- [TomSchimansky/CustomTkinter](https://github.com/TomSchimansky/CustomTkinter): interfejs
-- [moses-palmer/pystray](https://github.com/moses-palmer/pystray): ikona w zasobniku
-
-> Projekt niezależny, niezwiązany z producentami sterowników ELK, marką Setti+ ani firmą Tuya.
-> Nazwy handlowe należą do ich właścicieli.
+Projekt jest niezależny i niezwiązany z producentami sterowników ELK, marką Setti+ ani firmą Tuya. Nazwy handlowe należą do ich właścicieli.
