@@ -21,12 +21,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PowerSettingsNew
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -96,7 +99,7 @@ private fun PowerCard(model: AppModel) = Card {
     val selected = config.selected
     if (config.lights.size > 1) {
         FlowRow(
-            Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+            Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Chip("Wszystkie", selected.size == config.lights.size) { model.selectAll() }
             for (group in config.groups) {
@@ -106,7 +109,7 @@ private fun PowerCard(model: AppModel) = Card {
         }
     }
     FlowRow(
-        Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
+        Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         for ((id, name) in config.lights) Chip(name, id in selected, lightColor(model, id)) { model.toggleLight(id) }
     }
@@ -159,10 +162,14 @@ private fun ColorsCard(model: AppModel) = Card(title = "Kolory") {
 @Composable
 private fun Tile(name: String, rgb: Rgb, selected: Boolean, modifier: Modifier, onClick: () -> Unit) = Surface(
     selected = selected, onClick = onClick, modifier = modifier.height(48.dp), shape = RoundedCornerShape(14.dp), color = rgb.toColor(),
-    border = if (selected) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else null,
+    border = if (selected) BorderStroke(3.dp, MaterialTheme.colorScheme.onSurface) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
 ) {
     Box(contentAlignment = Alignment.Center) {
-        Text(name, color = if (rgb.isBright) Color(0xFF161616) else Color.White, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+        // nazwa sama się zmniejsza, gdy w telefonie ustawiono duży tekst
+        BasicText(
+            name, Modifier.padding(horizontal = 4.dp), maxLines = 1, autoSize = TextAutoSize.StepBased(6.sp, 13.sp, 0.5.sp),
+            style = LocalTextStyle.current.copy(color = if (rgb.isBright) Color(0xFF161616) else Color.White, fontWeight = FontWeight.SemiBold),
+        )
     }
 }
 

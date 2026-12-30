@@ -134,8 +134,11 @@ tap("Sypialnia")  # odznaczona nie zmienia koloru
 tap("Zielony")
 expect("zielony bez Sypialni", lambda s: s.get("24", "").startswith("0081"), 3)
 tap("Sypialnia")
-swipe_up()
-_, _, (x1, y1, x2, y2) = find("Koło barw")
+for _ in range(4):
+    swipe_up()
+    _, _, (x1, y1, x2, y2) = find("Koło barw")
+    if abs((x2 - x1) - (y2 - y1)) < 4:  # widać całe koło
+        break
 sh(f"input tap {x1 + (x2 - x1) * 3 // 4} {(y1 + y2) // 2}")
 expect("kolor z koła (połowa nasycenia czerwieni)", lambda s: abs(int(s["24"][4:8], 16) - 500) < 25, 4)
 time.sleep(1)
@@ -153,7 +156,29 @@ tap("Timer")
 time.sleep(1)
 shot("7-timer")
 
-# 3. jasny motyw i duży tekst
+# 3. szukanie taśmy i skaner kodu
+tap("Urządzenia")
+if "Ten telefon nie ma Bluetooth." not in {n.get("text") for n in nodes()}:
+    sh("svc bluetooth enable", check=False)
+    for p in ("BLUETOOTH_SCAN", "BLUETOOTH_CONNECT"):
+        sh(f"pm grant {APP} android.permission.{p}")
+    time.sleep(3)
+    tap("Szukaj innej")
+    find("Taśmy w pobliżu")
+    time.sleep(2)
+    shot("7a-szukanie-tasmy")
+    tap("Zamknij")
+    time.sleep(3)
+    shot("7b-laczenie")
+sh(f"pm grant {APP} android.permission.CAMERA")
+tap("Skanuj kod z komputera")
+find("Skieruj aparat na kod w programie ELK LED na komputerze")
+time.sleep(2)
+shot("7c-skaner")
+sh("input keyevent BACK")
+find("włączona")
+
+# 4. jasny motyw i duży tekst
 sh("cmd uimode night no", check=False)
 time.sleep(2)
 tap("Kolor")
